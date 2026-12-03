@@ -11,7 +11,7 @@ def obtener_heroes(universo):
     return universos.get(universo, [])
 
 def contar_heroes(universo):
-    return len(obtener_heroes(universo)) + 1
+    return len(obtener_heroes(universo))
 
 def agregar_heroe(universo, heroe):
     if universo not in universos:

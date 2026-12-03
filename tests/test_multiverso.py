@@ -41,6 +41,8 @@ class TestMultiverso(unittest.TestCase):
 
     def test_universo_inexistente(self):
         self.assertEqual(obtener_heroes("Tierra-999"), [])
+    def test_universo_aracnida(self):
+        self.assertEqual(contar_heroes("Tierra-Arácnida"), 2)
 
 if __name__ == "__main__":
     unittest.main()

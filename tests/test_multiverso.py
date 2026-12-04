@@ -4,6 +4,7 @@ from multiverso import (
     contar_heroes,
     agregar_heroe,
     existe_heroe,
+    eliminar_heroe,
     universos
 )
 
@@ -49,6 +50,20 @@ class TestMultiverso(unittest.TestCase):
         self.assertEqual(obtener_heroes("Tierra-999"), [])
     def test_universo_aracnida(self):
         self.assertEqual(contar_heroes("Tierra-Arácnida"), 2)
+        
+        # Eliminar un héroe existente
+    def test_eliminar_heroe(self):
+        self.assertTrue(eliminar_heroe("Tierra-616", "Thor"))
+        self.assertFalse(existe_heroe("Tierra-616", "Thor"))
+
+    # Intentar eliminar un héroe dos veces
+    def test_eliminar_dos_veces(self):
+        eliminar_heroe("Tierra-616", "Thor")
+        self.assertFalse(eliminar_heroe("Tierra-616", "Thor"))
+
+    # Eliminar un héroe de un universo inexistente
+    def test_eliminar_universo_inexistente(self):
+        self.assertFalse(eliminar_heroe("Tierra-999", "Thor"))
 
 if __name__ == "__main__":
     unittest.main()

@@ -20,7 +20,8 @@ class TestMultiverso(unittest.TestCase):
             "Tierra-838": ["Doctor Strange", "Capitana Marvel"],
             "Tierra-199999": ["Spider-Man", "Ant-Man"],
             "Tierra-120703": ["Spider-Man", "Gwen Stacy"],
-            "Tierra-Asgard": ["Thor", "Loki", "Heimdall"]
+            "Tierra-Asgard": ["Thor", "Loki", "Heimdall"],
+            "Tierra-Arácnida": ["Miles Morales", "Spider-Gwen"]
         })
     def test_contar_heroes(self):
         self.assertEqual(contar_heroes("Tierra-616"), 3)
